@@ -1,0 +1,89 @@
+# News, newest first. Add new items at the top.
+#
+# The first 4 items show on the homepage; the rest move behind
+# "Show older updates" automatically.
+#
+# tags can be any of:
+#   Publication, Paper award, Speaking, Conference, Workshop organizing, Impact report, Milestone
+#
+# Copy this to add an item (without the # signs):
+#
+# - date: January 2027
+#   text: >-
+#     Your news here, with a [link](https://example.com).
+#   tags: [Speaking, Publication]
+
+- date: December 2026
+  text: >-
+    Giving a talk at AGU about how information disorder intersects with environmental justice. Also, a new [paper](https://doi.org/10.1029/2026CSJ000180) about frontline EJ storytelling co-first authored with Rachel Marston is out in *Community Science*. This work is accompanied by an online best practices [guide](https://www.frontlineresourceinstitute.org/best-practices-for-frontline-narrative-and-storytelling-sovereignty-a-guide/) for frontline environmental organizations and their collaborators, and a resource [article](https://www.frontlineresourceinstitute.org/digital-safety-in-online-storytelling/) on digital safety.
+  tags: [Speaking, Publication, Impact report]
+
+- date: November 2026
+  text: >-
+    Thrilled to be talking to the Barr Foundation about misinformation, harassment, and how this can impact nonprofit leaders.
+  tags: [Speaking]
+
+- date: October 2026
+  text: >-
+    Heading to the Trust & Safety Research Conference, then to CSCW to help with a [workshop](https://dl.acm.org/doi/10.1145/3785651.3818819) and present my [methods paper](https://doi.org/10.1145/3816957) on real-time team-based TikTok research during the 2024 election. The paper received a Methods Recognition [Award](https://programs.sigchi.org/cscw/2026/awards/recognitions)!
+  tags: [Conference, Publication, Paper award, Workshop organizing]
+
+- date: September 2026
+  text: >-
+    Thrilled to be speaking at NYC Climate Week about information disorder and its impacts on environmental justice organizers! My Microsoft Research work on [red teaming with faith leaders](https://doi.org/10.1145/3805689.3812362) is also featured in the Microsoft AI Red Team’s [2026 report](https://commandline.microsoft.com/wp-content/uploads/2026/08/PyRIT_Whitepaper_2026.pdf).
+  tags: [Speaking, Impact report]
+
+- date: August 2026
+  text: >-
+    Concluded a great second internship at Microsoft Research!
+  tags: [Milestone]
+
+- date: July 2026
+  text: >-
+    Excited to see old and new friends at TrustCon! A [report on AI slop](https://igp.sipa.columbia.edu/sites/igp/files/2026-06/AI%20Slop%20and%20the%20Information%20Ecosystem_IGP%20Report.pdf) led by colleagues at Columbia University features our Spider Jesus project.
+  tags: [Conference, Impact report]
+
+- date: June 2026
+  text: >-
+    Presented [red teaming with faith leaders](https://doi.org/10.1145/3805689.3812362) at FAccT in Montreal and shared our 2024 election TikTok research with the Knight Research Network.
+  tags: [Conference, Speaking]
+
+- date: May 2026
+  text: >-
+    Passed my general exams and am now a PhD candidate! I also returned to Microsoft Research and shared a [preprint of our rapid-response TikTok netnography paper](https://ninalutz.github.io/NetnographyCSCW26Preprint.pdf).
+  tags: [Milestone, Publication]
+
+- date: April 2026
+  text: >-
+    Presented my [visual methods framework](https://doi.org/10.1145/3772318.3791623) at CHI in Barcelona, where it received a Best Paper Award.
+  tags: [Conference, Publication, Paper award]
+
+- date: March 2026
+  text: >-
+    Our rapid-response election TikTok work was accepted to CSCW. I also presented Spider Jesus at UW iSchool and Center for an Informed Public research fairs.
+  tags: [Publication, Speaking]
+
+- date: February 2026
+  text: >-
+    Ran workshops at Georgetown University on red teaming with faith leaders and presented Spider Jesus through UW’s Osher Lifelong Learning Institute.
+  tags: [Workshop organizing, Speaking]
+
+- date: January 2026
+  text: >-
+    My visual research methods paper was accepted to CHI! I also presented on red teaming with faith leaders at Microsoft’s MLADS conference.
+  tags: [Publication, Conference]
+
+- date: December 2025
+  text: >-
+    Presented work on AI and frontline environmental justice communities with KTLN Consulting and the Frontline Resource Institute at AGU.
+  tags: [Conference, Speaking]
+
+- date: November 2025
+  text: >-
+    Received two special recognitions for outstanding reviews in the CHI 2026 cycle.
+  tags: [Milestone]
+
+- date: October 2025
+  text: >-
+    Received a Best Paper Award at CSCW for our [work on propagandist data visualizations](https://doi.org/10.1145/3757574), co-first authored with Priya Dhawka, and hosted a [workshop](https://cscw2025infodisorder.netlify.app/).
+  tags: [Publication, Paper award, Conference, Workshop organizing]

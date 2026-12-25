@@ -1,0 +1,49 @@
+# The three research areas. "summary" is the short text on the colored tile;
+# "body" is the longer text below it. Leave a blank line between paragraphs.
+# color can be: blue, lavender, mint
+
+- title: Visual problematic information
+  color: blue
+  summary: >-
+    Case studies of how visual misinformation, propaganda, and scams spread online.
+  body: |
+    Through empirical case studies, I study what I call **visual problematic information**. This could be visual information that is problematic in itself, like hateful or violent or nonconsensual imagery. It might be visual information that contributes to, or is edited for, information operations, like disinformation and propaganda. It might also be visual information that documents sudden and time-constrained problems, like acts of public violence (i.e. school shootings) and natural hazards (i.e. hurricanes) to more perennial ones, like pollution, gentrification, or over-tourism. 
+    
+    I am interested in how people make, remix, and circulate visual problematic information and how this shapes our on and offline experiences. Case studies during my PhD have included anti-immigrant propaganda, election rumors, depictions of WNBA players, memetic violence, and AI Jesus Slop.
+  links:
+    - text: Data Visualizations as Propaganda
+      url: https://doi.org/10.1145/3757574
+    - text: Spider Jesus in Columbia’s AI slop report
+      url: https://igp.sipa.columbia.edu/sites/igp/files/2026-06/AI%20Slop%20and%20the%20Information%20Ecosystem_IGP%20Report.pdf
+
+- title: Visual methods and tools
+  color: lavender
+  summary: >-
+    Frameworks and tools I build to study visual social media with rigor and care.
+  body: |
+    Studying visual problematic information can be difficult in multiple ways. So I develop mixed-methods frameworks, computational tools, and analysis workflows for studying problematic visual information. 
+    
+    So far, I have developed and validated methodological frameworks for team-based research on large collections of visual social data with integrity and care, applying these across several of the above empirical case studies. I have also developed and run an iterative approach to team-based rapid-response research that we put into practice on TikTok during the 2024 election and reran in the 2026 midterms with a larger team and scale. Actively, I am working on designing and building computational tools to support researchers and Trust & Safety practitioners who analyze visual problematic information.
+  links:
+    - text: With Visual Integrity and Care
+      url: https://doi.org/10.1145/3772318.3791623
+    - text: Iterative Netnography and Occurrence for Rapid Research
+      url: https://doi.org/10.1145/3816957
+
+- title: Impact scholarship
+  color: mint
+  summary: >-
+    Applied work and public scholarship. 
+  body: |
+    Sometimes I step out of the lab and my main research lane to contribute to other, more applied areas of scholarship.  
+    
+    At [Microsoft Research](https://www.microsoft.com/en-us/research/project/technology-for-religious-empowerment/), I brought a digital safety lens to questions at the intersection of religion and technology. This includes working with faith leaders to surface harms they see in AI systems and bring their perspectives into red teaming.
+
+    As a founding partner at [KTLN Consulting](https://ktln.org/), I translate expertise into research on the challenges facing non-profits and social impact organizations. Our work has primarily focused on frontline environmental justice communities, including how organizers tell their stories and respond to digital safety challenges.
+  links:
+    - text: Red teaming with faith leaders
+      url: https://doi.org/10.1145/3805689.3812362
+    - text: A Toolkit for Storytelling and Narrative Sovereignty
+      url: https://www.frontlineresourceinstitute.org/storytelling-toolkit/ 
+    - text: Practicing Digital Safety in Online Storytelling
+      url: https://www.frontlineresourceinstitute.org/digital-safety-in-online-storytelling/ 

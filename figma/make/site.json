@@ -1,0 +1,10 @@
+{
+  "description": "Explore a researcher’s publications, research on visual problematic information, CV, and latest news in a polished personal academic portfolio.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

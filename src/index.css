@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..700,75,1&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-greeting: 'Fraunces', Georgia, serif;
+  --color-ink: #251b27;
+  --color-muted: #514653;
+  --color-berry: #b51661;
+  --color-hot-pink: #ff4ca5;
+  --color-blush: #fff0f7;
+  --color-rose-line: #f5bad7;
+  --color-line: #eee2e9;
+  --color-seafoam: #a9e8de;
+  --color-seafoam-ink: #17635c;
+  --color-mist: #f0fbf8;
+  --animate-blink: eye-blink 8s ease-in-out infinite;
+  --animate-wink: eye-wink .55s ease-in-out both;
+  --animate-neon: neon-flicker 6.8s linear infinite;
+  --animate-neon-letter: neon-letter var(--neon-duration, 6.4s) linear var(--neon-delay, 0s) infinite;
+  --color-neon-letter: #c91c72;
+  --text-shadow-neon-letter: 0 0 .32rem #ff94c8, 0 0 .8rem #ff54ae9c, 0 0 1.5rem #ff54ae69;
+
+  @keyframes eye-blink {
+    0%, 87%, 94%, 100% { transform: scaleY(1); }
+    90% { transform: scaleY(.065); }
+  }
+
+  @keyframes eye-wink {
+    0%, 100% { transform: scaleY(1); }
+    40%, 52% { transform: scaleY(.12); }
+  }
+
+  @keyframes neon-flicker {
+    0%, 12%, 19%, 68%, 75%, 100% {
+      color: var(--color-berry);
+      text-shadow: 0 0 .35rem #ff93c7, 0 0 1.15rem #ff65bd96, 0 0 1.9rem #ff65bd45;
+    }
+    14%, 17%, 71% {
+      color: #811243;
+      text-shadow: none;
+    }
+  }
+
+  @keyframes neon-letter {
+    0%, 15%, 24%, 62%, 73%, 100% {
+      color: var(--color-neon-letter);
+      text-shadow: var(--text-shadow-neon-letter);
+    }
+    16%, 20%, 64%, 69% {
+      color: #71304f;
+      text-shadow: none;
+    }
+    22%, 71% {
+      color: #a32364;
+      text-shadow: 0 0 .22rem #ff8ec17d;
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: white;
+    color: var(--color-ink);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: var(--site-header-height, 0px);
+    /* Stops browsers nudging the page while the header shrinks. */
+    overflow-anchor: none;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,113 @@
+# Publications, newest first. Pages group them by year automatically,
+# and your name is bolded automatically.
+#
+# For co-first authors, put * right after each name, like N. Lutz*, A. Coauthor*.
+# The "*Co-first authors" note is then added at the end automatically.
+#
+# id is the number from your CV (J = journal, C = conference).
+# award is optional: leave the line out if there isn't one.
+#
+# Copy this to add a paper (without the # signs):
+#
+# - id: C8
+#   year: 2027
+#   venue: CHI
+#   title: >-
+#     Your Paper Title: With a Subtitle
+#   authors: >-
+#     N. Lutz and A. Coauthor
+#   url: https://doi.org/...
+#   award: Best Paper Award
+
+- id: J3
+  year: 2026
+  venue: Community Science
+  title: >-
+    “What Is Our Strategy In Light of This?”: Frontline Narrative and Storytelling in the Sociodigital Era
+  authors: >-
+    N. Lutz*, R. Marston*, J. Camuzeaux, M. Brown, and K. M. Turner
+  url: https://doi.org/10.1029/2026CSJ000180
+
+- id: J2
+  year: 2026
+  venue: Science
+  title: >-
+    How Malicious AI Swarms Can Threaten Democracy
+  authors: >-
+    D. Schroeder, M. Cha, A. Baronchelli, N. Bostrom, N. Christakis, D. Garcia, A. Goldenberg, Y. Kyrychenko, K. Leyton-Brown, N. Lutz, G. Marcus, Filippo Menczer, G. Pennycook, D. Rand, F. Schweitzer, C. Summerfield, A. Tang, J. Bavel, S. van der Linden, D. Song, and J. Kunst
+  url: https://doi.org/10.1126/science.adz1697
+
+- id: C7
+  year: 2026
+  venue: CSCW
+  title: >-
+    Iterative Netnography and Occurrence for Rapid Research: A Case Study of TikTok
+  authors: >-
+    N. Lutz, K. Hannuksela, E. Hynes, C. Le, A. Lopez, and D. L. Tomson
+  url: https://doi.org/10.1145/3816957
+  award: Methods Recognition Award
+
+- id: C6
+  year: 2026
+  venue: FAccT
+  title: >-
+    Red teaming with faith leaders: expanding digital safety and accountability to frontiers of care
+  authors: >-
+    N. Lutz and E. G. Weyl
+  url: https://doi.org/10.1145/3805689.3812362
+
+- id: C5
+  year: 2026
+  venue: CHI
+  title: >-
+    With Visual Integrity and Care: A Framework for Mixed Methods Research on Visual Social Data
+  authors: >-
+    N. Lutz, J. Schafer, P. Dhawka, P. Tinn, and K. Starbird
+  url: https://doi.org/10.1145/3772318.3791623
+  award: Best Paper Award
+
+- id: J1
+  year: 2025
+  venue: Community Science
+  title: >-
+    A mixed-methods needs assessment of frontline communities: Insights for engagement and partnerships between communities and intermediary organizations
+  authors: >-
+    R. Marston, N. Lutz, D. Mangabat, G. Sánchez Ainsa, J. Stober, M. Brown, and K. M. Turner
+  url: https://doi.org/10.1029/2025CSJ000133
+
+- id: C4
+  year: 2025
+  venue: CSCW
+  title: >-
+    Data Visualizations as Propaganda: Tracing Lineages, Provenance, and Political Framings in Online Anti-Immigrant Discourse
+  authors: >-
+    N. Lutz*, P. Dhawka*, and K. Starbird
+  url: https://doi.org/10.1145/3757574
+  award: Best Paper Award
+
+- id: C3
+  year: 2025
+  venue: CHI
+  title: >-
+    Mediating The Marginal: A Quantitative Analysis of Curated LGBTQ+ Content on Instagram
+  authors: >-
+    G. Souza, N. Lutz, and K. Turner
+  url: https://doi.org/10.1145/3706598.3713618
+
+- id: C2
+  year: 2024
+  venue: CSCW
+  title: >-
+    “We’re not all construction workers”: Algorithmic Compression of Latinidad on TikTok
+  authors: >-
+    N. Lutz and C. Aragon
+  url: https://doi.org/10.1145/3687019
+
+- id: C1
+  year: 2024
+  venue: AIES
+  title: >-
+    “I don’t see myself represented here at all”: User Experiences of Stable Diffusion Outputs Containing Representational Harms across Gender Identities and Nationalities
+  authors: >-
+    N. Lutz*, S. Ghosh*, and A. Caliskan
+  url: https://ojs.aaai.org/index.php/AIES/article/view/31650
