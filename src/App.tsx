@@ -100,7 +100,7 @@ function HoverLid({ className, children }: { className: string; children: ReactN
   return <g className={`${className} motion-safe:group-hover/eye:animate-wink`}>{children}</g>
 }
 
-function Eye({ className = '', variant = 'rose', motif = 'classic', blinkAt }: { className?: string; variant?: EyeColor | 'blue'; motif?: EyeMotif; blinkAt?: string }) {
+function Eye({ className = '', variant = 'rose', motif = 'classic', blinkAt = '0s' }: { className?: string; variant?: EyeColor | 'blue'; motif?: EyeMotif; blinkAt?: string }) {
   const colors = {
     rose: ['#bc216d', '#f578b7', '#ffdeef'],
     lavender: ['#8d6aad', '#b495d3', '#f0e7fb'],
@@ -108,7 +108,6 @@ function Eye({ className = '', variant = 'rose', motif = 'classic', blinkAt }: {
     blue: ['#2f69ad', '#7fb0ea', '#e0eeff'],
   }[variant]
   const { lid, detail, ornament, pupil, iris } = eyeMotifs[motif]
-  const blinkDelay = motif === 'frontLashes' ? '[animation-delay:1.4s]' : variant === 'lavender' ? '[animation-delay:2.7s]' : variant === 'mint' ? '[animation-delay:4s]' : ''
   return (
     <svg viewBox="0 0 180 112" fill="none" aria-hidden="true" className={`group/eye ${className}`}>
       <rect width="180" height="112" fill="transparent" />
@@ -116,7 +115,7 @@ function Eye({ className = '', variant = 'rose', motif = 'classic', blinkAt }: {
         <path d={ornament} />
       </g>
       <HoverLid className="origin-[90px_62px]">
-        <g className={`origin-[90px_62px] motion-safe:animate-blink ${blinkDelay}`} style={{ animationDelay: blinkAt }} stroke={colors[0]} strokeWidth={motif === 'classic' || motif === 'frontLashes' ? '3' : '1.8'} strokeLinecap="round" strokeLinejoin="round">
+        <g className="origin-[90px_62px] motion-safe:animate-blink" style={{ animationDelay: blinkAt }} stroke={colors[0]} strokeWidth={motif === 'classic' || motif === 'frontLashes' ? '3' : '1.8'} strokeLinecap="round" strokeLinejoin="round">
         <path d={lid} fill="white" />
         <circle cx={pupil} cy="62" r={iris} fill={colors[2]} />
         {motif === 'moon' ? (
@@ -199,7 +198,7 @@ function Home() {
                 ))}.
               </span>
             </h1>
-            <Eye variant="rose" motif="frontLashes" className="hidden w-[104px] shrink-0 sm:block xl:w-[126px]" />
+            <Eye variant="rose" motif="frontLashes" blinkAt="1.4s" className="hidden w-[104px] shrink-0 sm:block xl:w-[126px]" />
           </div>
           <div className="max-w-[65ch] space-y-3.5 text-base leading-[1.67] text-muted">
             {paragraphs(bio).map((text, index) => (
@@ -212,7 +211,7 @@ function Home() {
       <section aria-labelledby="news-title" className="pb-12">
         <div className="mb-5 flex items-center justify-between border-b border-rose-line pb-2">
           <h2 id="news-title" className="font-display text-[2.65rem] leading-tight tracking-[-.045em] text-black">News<span className="text-berry">.</span></h2>
-          <Eye variant="lavender" motif="moon" className="w-[76px] -rotate-6 sm:w-[93px]" />
+          <Eye variant="lavender" motif="moon" blinkAt="2.7s" className="w-[76px] -rotate-6 sm:w-[93px]" />
         </div>
         <NewsRows updates={recentNews} />
         <details className="group mt-4">
@@ -270,7 +269,7 @@ function ResearchEye({ theme }: { theme: ResearchTheme }) {
         <>
           <path d="M14 27V11h16m88 0h16v16m0 27v16h-16m-88 0H14V54M74 7v8m0 51v8M9 40h9m112 0h9" />
           <HoverLid className="origin-[74px_40px]">
-            <g className="origin-[74px_40px] [animation-delay:2s] motion-safe:animate-blink">
+            <g className="origin-[74px_40px] motion-safe:animate-blink" style={{ animationDelay: '2s' }}>
             <path d="M25 40c12-12 30-21 49-21s37 9 49 21c-12 12-30 21-49 21s-37-9-49-21Z" fill="#f9f5ff" />
             <g className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-[9px] motion-safe:group-focus-visible:translate-x-[9px]">
               <circle cx="74" cy="40" r="15" />
@@ -287,7 +286,7 @@ function ResearchEye({ theme }: { theme: ResearchTheme }) {
           <circle cx="14" cy="40" r="2.5" fill="currentColor" />
           <circle cx="134" cy="40" r="2.5" fill="currentColor" />
           <HoverLid className="origin-[74px_40px]">
-            <g className="origin-[74px_40px] [animation-delay:4s] motion-safe:animate-blink">
+            <g className="origin-[74px_40px] motion-safe:animate-blink" style={{ animationDelay: '4s' }}>
             <path d="M23 40c16-14 34-22 51-22s35 8 51 22C109 54 91 62 74 62s-35-8-51-22Z" fill="#f2fffb" />
             <circle cx="74" cy="40" r="16" />
             <g className="origin-[74px_40px] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-90 motion-safe:group-focus-visible:rotate-90">
