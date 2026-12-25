@@ -177,7 +177,7 @@ function Home() {
               {imageFailed ? (
                 <div className="grid aspect-[2320/2165] place-content-center bg-[#ebdee6] p-5 text-center text-sm font-semibold text-berry">Portrait of Nina Lutz</div>
               ) : (
-                <img src={`${import.meta.env.BASE_URL}nina-lutz.jpg`} width="2320" height="2165" alt="Nina Lutz" onError={() => setImageFailed(true)} className="block h-auto w-full" />
+                <img src={`${import.meta.env.BASE_URL}nina-lutz.webp`} width="1000" height="933" fetchPriority="high" alt="Nina Lutz" onError={() => setImageFailed(true)} className="block h-auto w-full" />
               )}
               <Eye variant="mint" motif="lashes" className="absolute -bottom-8 -right-3 w-[118px] rotate-[-11deg] sm:w-[147px] lg:-right-7" />
             </div>
