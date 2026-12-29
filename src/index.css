@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..700,75,1&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,75,1&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'DM Sans', sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-greeting: 'Fraunces', Georgia, serif;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --color-ink: #251b27;
   --color-muted: #514653;
   --color-berry: #b51661;
@@ -17,10 +16,12 @@
   --color-mist: #f0fbf8;
   --animate-blink: eye-blink 8s ease-in-out infinite;
   --animate-wink: eye-wink .55s ease-in-out both;
+  --animate-point-dip: point-dip .7s ease-in-out;
   --animate-neon: neon-flicker 6.8s linear infinite;
-  --animate-neon-letter: neon-letter var(--neon-duration, 6.4s) linear var(--neon-delay, 0s) infinite;
-  --color-neon-letter: #c91c72;
-  --text-shadow-neon-letter: 0 0 .32rem #ff94c8, 0 0 .8rem #ff54ae9c, 0 0 1.5rem #ff54ae69;
+  --animate-neon-letter: neon-letter var(--neon-duration, 11s) linear var(--neon-delay, 0s) infinite;
+  --animate-neon-dying: neon-dying 8s ease-in-out infinite;
+  --color-neon-letter: #d81b78;
+  --text-shadow-neon-letter: 0 0 .2rem #ff6db5, 0 0 .7rem #ff54ae, 0 0 1.6rem #ff54aeb3;
 
   @keyframes eye-blink {
     /* Blinks early in the cycle, so eyes blink soon after a page opens. */
@@ -31,6 +32,13 @@
   @keyframes eye-wink {
     0%, 100% { transform: scaleY(1); }
     40%, 52% { transform: scaleY(.12); }
+  }
+
+  /* A card's point glides down once and settles, then stays down while hovered. */
+  @keyframes point-dip {
+    0% { --dip: 0px; }
+    55% { --dip: 12px; }
+    100% { --dip: 9px; }
   }
 
   @keyframes neon-flicker {
@@ -44,18 +52,35 @@
     }
   }
 
+  /* Lit: pink with a glow. Dim: softer pink, faint glow. The white core is drawn in App.tsx. */
   @keyframes neon-letter {
-    0%, 15%, 24%, 62%, 73%, 100% {
+    0%, 14%, 20%, 100% {
       color: var(--color-neon-letter);
       text-shadow: var(--text-shadow-neon-letter);
     }
-    16%, 20%, 64%, 69% {
-      color: #71304f;
-      text-shadow: none;
+    17% {
+      color: #d0508c;
+      text-shadow: 0 0 .2rem #ff94c899, 0 0 .7rem #ff54ae66, 0 0 1.6rem #ff54ae33;
     }
-    22%, 71% {
-      color: #a32364;
-      text-shadow: 0 0 .22rem #ff8ec17d;
+  }
+
+  /* A tube about to burn out: dips, fades out for a moment, then warms back up. */
+  @keyframes neon-dying {
+    0%, 30%, 40%, 46%, 82%, 100% {
+      color: var(--color-neon-letter);
+      text-shadow: var(--text-shadow-neon-letter);
+    }
+    35% {
+      color: #cc6a98;
+      text-shadow: 0 0 .2rem #ff94c899, 0 0 .7rem #ff54ae4d, 0 0 1.6rem #ff54ae26;
+    }
+    53%, 58%, 66% {
+      color: #c793ac;
+      text-shadow: 0 0 .2rem #ff94c833, 0 0 .7rem #ff54ae1a, 0 0 1.6rem #ff54ae00;
+    }
+    62% {
+      color: #cc6a98;
+      text-shadow: 0 0 .2rem #ff94c899, 0 0 .7rem #ff54ae4d, 0 0 1.6rem #ff54ae26;
     }
   }
 }
@@ -89,4 +114,25 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* How far a card's point is stretched down. Registered so it can animate. */
+@property --dip {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* The bottom edge comes to a point --point tall, which stretches down by --dip
+   (12px at most) on hover. The in-between points round off the two lower corners
+   to match the rounded top ones. */
+@utility pointed-card {
+  --point: 34px;
+  --side: calc(100% - 12px - var(--point));
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(var(--side) - 12px), calc(100% - .75px) calc(var(--side) - 6.6px), calc(100% - 3px) calc(var(--side) - 2.4px), calc(100% - 6.75px) calc(var(--side) + .5px), calc(100% - 12px) calc(var(--side) + 2.2px),
+    50% calc(100% - 12px + var(--dip)),
+    12px calc(var(--side) + 2.2px), 6.75px calc(var(--side) + .5px), 3px calc(var(--side) - 2.4px), .75px calc(var(--side) - 6.6px), 0 calc(var(--side) - 12px)
+  );
 }

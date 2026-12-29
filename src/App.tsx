@@ -13,10 +13,10 @@ const pages = ['Home', 'Research', 'Publications', 'CV'] as const
 const wrap = 'mx-auto w-full max-w-[1200px] px-6 sm:px-10 lg:px-12'
 const inlineLink = 'font-semibold text-berry underline decoration-rose-line underline-offset-4 hover:decoration-berry'
 const neonName = [
-  ['N', '[--neon-delay:-.4s]'],
-  ['i', '[--neon-delay:-3.6s] [--neon-duration:7.3s]'],
-  ['n', '[--neon-delay:-1.2s] [--neon-duration:8.2s]'],
-  ['a', '[--neon-delay:-4.8s] [--neon-duration:7.8s]'],
+  ['N', 'motion-safe:animate-neon-letter [--neon-delay:-.4s]'],
+  ['i', 'motion-safe:animate-neon-dying'], // the tube that's about to burn out
+  ['n', 'motion-safe:animate-neon-letter [--neon-delay:-2s] [--neon-duration:13s]'],
+  ['a', 'motion-safe:animate-neon-letter [--neon-delay:-7.5s] [--neon-duration:12s]'],
 ] as const
 
 /** Links to other sites open in a new tab; email and in-site links don't. */
@@ -148,7 +148,7 @@ function NewsRows({ updates }: { updates: NewsItem[] }) {
     <dl className="space-y-5 sm:space-y-6">
       {updates.map(({ date, text, tags }, index) => (
         <div key={index} className="grid gap-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-5">
-          <dt className="text-sm font-bold text-berry sm:pt-0.5">{date}</dt>
+          <dt className="text-[17px] leading-6 font-bold text-berry">{date}</dt>
           <dd>
             <p className="text-[15px] leading-relaxed text-muted"><RichText text={text} /></p>
             <ul aria-label="Categories" className="mt-1.5 flex list-none flex-wrap gap-1.5" role="list">
@@ -165,6 +165,30 @@ function NewsRows({ updates }: { updates: NewsItem[] }) {
 const recentNews = news.slice(0, recentNewsCount).map(item => ({ ...item, date: item.date.replace(/ \d{4}$/, '') }))
 const olderNews = news.slice(recentNewsCount)
 
+/** Wavy paper-cutout shapes peeking out from behind the homepage photo. */
+function PhotoBackdrop() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 436 411" preserveAspectRatio="none" className="pointer-events-none absolute -inset-2.5 h-[calc(100%+1.25rem)] w-[calc(100%+1.25rem)] overflow-visible sm:-inset-5 sm:h-[calc(100%+2.5rem)] sm:w-[calc(100%+2.5rem)]">
+      <path fill="#bcd9fb" d="M439 207C436 218 426 228 422 238C418 249 416 258 415 271C414 283 420 300 418 313C416 326 411 342 402 350C394 359 378 362 365 366C352 369 338 368 326 370C314 372 303 376 292 377C281 378 269 378 258 377C247 375 237 370 227 367C216 364 207 361 196 361C185 361 173 365 160 366C148 366 132 367 121 363C110 359 100 349 91 341C82 332 76 321 69 311C61 301 51 292 47 281C42 270 39 257 40 244C42 232 52 218 56 206C60 195 65 186 64 174C64 163 55 152 54 140C52 127 51 114 54 102C57 91 66 81 72 71C78 60 84 49 91 39C98 29 106 17 116 10C126 4 141 1 154 0C166 0 181 6 193 8C205 10 216 13 226 13C237 13 247 9 258 8C269 8 280 6 291 8C301 10 311 16 322 19C332 23 342 26 355 29C368 31 386 29 398 34C410 39 424 47 430 59C435 70 430 89 430 102C429 116 424 129 425 141C426 153 434 162 437 173C439 184 441 196 439 207Z" />
+      <path className="fill-seafoam" d="M401 210C403 219 404 229 404 239C403 248 399 257 397 267C395 276 393 285 392 296C391 306 393 319 390 329C387 340 382 351 375 359C369 367 359 373 349 378C340 382 328 385 317 386C307 388 296 389 286 389C276 389 266 389 257 389C247 389 239 389 230 389C221 389 213 389 204 389C195 389 187 390 178 390C169 391 160 391 150 392C140 394 130 395 118 397C107 399 93 403 80 404C66 404 49 406 37 402C25 399 13 391 7 381C1 371 -0 355 -1 341C-1 328 3 314 4 301C4 289 3 280 3 269C3 259 4 248 6 238C8 229 13 219 15 210C17 201 18 193 18 183C17 174 13 164 11 153C9 143 6 131 7 120C8 109 11 98 16 89C21 80 30 73 38 66C45 59 55 53 63 48C72 42 80 36 90 32C99 28 109 24 119 23C129 22 140 24 150 26C160 27 170 32 179 33C188 35 195 35 204 34C213 33 221 28 230 26C240 24 250 21 259 21C269 22 278 25 287 28C296 30 305 35 315 38C324 41 335 43 345 47C356 50 368 54 376 61C385 67 391 77 395 88C398 98 396 111 396 122C395 134 391 145 390 155C390 165 391 174 393 183C394 192 399 201 401 210Z" />
+    </svg>
+  )
+}
+
+/** Shrinks a letter to a thin line down its middle: the white core of the neon tubes. */
+function NeonCoreFilters() {
+  return (
+    <svg aria-hidden="true" className="absolute size-0">
+      {([['sm', 1.7, 0.5], ['lg', 3.2, 0.9]] as const).map(([size, radius, blur]) => (
+        <filter key={size} id={`neon-core-${size}`}>
+          <feMorphology operator="erode" radius={radius} />
+          <feGaussianBlur stdDeviation={blur} />
+        </filter>
+      ))}
+    </svg>
+  )
+}
+
 function Home() {
   const [imageFailed, setImageFailed] = useState(false)
   return (
@@ -172,12 +196,12 @@ function Home() {
       <section aria-labelledby="intro-title" className="grid items-start gap-7 pt-5 pb-5 sm:pt-7 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.48fr)] lg:gap-[4.5rem] lg:pt-9 lg:pb-6">
         <div className="mx-auto w-full max-w-[460px] lg:mt-2">
           <figure className="relative pb-3 pl-3 lg:pb-4 lg:pl-4">
-            <div aria-hidden="true" className="pointer-events-none absolute top-3 bottom-0 left-0 w-[72%] bg-seafoam lg:top-4" />
-            <div className="relative">
+            <PhotoBackdrop />
+            <div className="group/eye relative">
               {imageFailed ? (
-                <div className="grid aspect-[2320/2165] place-content-center bg-[#ebdee6] p-5 text-center text-sm font-semibold text-berry">Portrait of Nina Lutz</div>
+                <div className="grid aspect-[2320/2165] place-content-center rounded-2xl bg-[#ebdee6] p-5 text-center text-sm font-semibold text-berry">Portrait of Nina Lutz</div>
               ) : (
-                <img src={`${import.meta.env.BASE_URL}nina-lutz.webp`} width="1000" height="933" fetchPriority="high" alt="Nina Lutz" onError={() => setImageFailed(true)} className="block h-auto w-full" />
+                <img src={`${import.meta.env.BASE_URL}nina-lutz.webp`} width="1000" height="933" fetchPriority="high" alt="Nina Lutz" onError={() => setImageFailed(true)} className="block h-auto w-full rounded-2xl" />
               )}
               <Eye variant="mint" motif="lashes" className="absolute -bottom-8 -right-3 w-[118px] rotate-[-11deg] sm:w-[147px] lg:-right-7" />
             </div>
@@ -190,11 +214,15 @@ function Home() {
 
         <div>
           <div className="mb-5 flex items-center justify-between gap-2 sm:mb-6">
-            <h1 id="intro-title" className="font-greeting text-[clamp(2.05rem,5vw,3.85rem)] leading-[1.06] font-semibold tracking-[.025em] text-ink">
+            <NeonCoreFilters />
+            <h1 id="intro-title" className="font-display text-[clamp(2.05rem,5vw,3.85rem)] leading-[1.06] font-semibold tracking-[.025em] text-ink">
               Hi, I’m <span className="sr-only">Nina.</span>
               <span aria-hidden="true" className="inline-block whitespace-nowrap">
                 {neonName.map(([letter, timing]) => (
-                  <span key={letter} className={`font-bold text-neon-letter text-shadow-neon-letter motion-safe:animate-neon-letter ${timing}`}>{letter}</span>
+                  <span key={letter} className={`relative inline-block font-bold text-neon-letter text-shadow-neon-letter ${timing}`}>
+                    {letter}
+                    <span className="absolute inset-0 text-white [filter:url(#neon-core-sm)] text-shadow-none lg:[filter:url(#neon-core-lg)]">{letter}</span>
+                  </span>
                 ))}.
               </span>
             </h1>
@@ -209,7 +237,7 @@ function Home() {
       </section>
 
       <section aria-labelledby="news-title" className="pb-12">
-        <div className="mb-5 flex items-center justify-between border-b border-rose-line pb-2">
+        <div className="mb-5 flex items-center justify-between border-b-[3px] border-rose-line pb-2">
           <h2 id="news-title" className="font-display text-[2.65rem] leading-tight tracking-[-.045em] text-black">News<span className="text-berry">.</span></h2>
           <Eye variant="lavender" motif="moon" blinkAt="2.7s" className="w-[76px] -rotate-6 sm:w-[93px]" />
         </div>
@@ -243,14 +271,14 @@ function Home() {
 }
 
 const researchStyles: Record<ResearchTheme, { tile: string; pill: string; line: string }> = {
-  blue: { tile: 'bg-[#e0eeff] text-[#1d4c82] hover:bg-[#d0e6ff]', pill: 'bg-[#e0eeff] text-[#1d4c82]', line: 'bg-[#689fe3]' },
-  lavender: { tile: 'bg-[#eee5fb] text-[#543779] hover:bg-[#e6d7f8]', pill: 'bg-[#eee5fb] text-[#543779]', line: 'bg-[#a085c5]' },
-  mint: { tile: 'bg-[#dff6ef] text-[#155e54] hover:bg-[#c9efe4]', pill: 'bg-[#dff6ef] text-[#155e54]', line: 'bg-[#67bead]' },
+  blue: { tile: 'bg-[#e0eeff] text-[#1d4c82] group-hover:bg-[#d0e6ff]', pill: 'bg-[#e0eeff] text-[#1d4c82]', line: 'bg-[#689fe3]' },
+  lavender: { tile: 'bg-[#eee5fb] text-[#543779] group-hover:bg-[#e6d7f8]', pill: 'bg-[#eee5fb] text-[#543779]', line: 'bg-[#a085c5]' },
+  mint: { tile: 'bg-[#dff6ef] text-[#155e54] group-hover:bg-[#c9efe4]', pill: 'bg-[#dff6ef] text-[#155e54]', line: 'bg-[#67bead]' },
 }
 
 function ResearchEye({ theme }: { theme: ResearchTheme }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 148 80" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="group/eye h-[64px] w-[118px] shrink-0 sm:h-[72px] sm:w-[133px]">
+    <svg aria-hidden="true" viewBox="0 0 148 80" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="group/eye h-[60px] w-[111px] shrink-0">
       <rect width="148" height="80" fill="transparent" stroke="none" />
       {theme === 'blue' ? (
         <>
@@ -306,7 +334,7 @@ const pageMotifs: Record<EyeColor, EyeMotif> = { rose: 'orbit', lavender: 'etchi
 function PageIntro({ title, children, variant = 'rose' }: { title: string; children: ReactNode; variant?: EyeColor }) {
   return (
     <section className="relative pt-12 pb-5 sm:pt-16 sm:pb-7">
-      <h1 className="peer w-fit font-display text-[clamp(2.8rem,7.5vw,5.05rem)] leading-none tracking-[-.065em]">{title}<span className="text-berry">.</span></h1>
+      <h1 className="peer w-fit font-display text-[clamp(2.8rem,7.5vw,5.05rem)] leading-none tracking-[-.035em]">{title}<span className="text-berry">.</span></h1>
       <p className="mt-5 max-w-[620px] text-[17px] leading-relaxed text-muted sm:pr-5">{children}</p>
       <Eye variant={variant} motif={pageMotifs[variant]} className="absolute top-11 right-2 hidden w-[135px] rotate-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:peer-hover:-rotate-6 sm:block md:w-[174px]" />
     </section>
@@ -319,12 +347,12 @@ const sectionEyes: Record<ResearchTheme, [EyeMotif, EyeMotif, EyeMotif]> = {
   mint: ['moon', 'wave', 'lashes'],
 }
 
-/** Decorative eyes in the empty space beside a research section; hidden when there's no room. */
+/** Decorative eyes beside a research section: on the right, or the left when flipped. Hidden when there's no room. */
 function SectionEyes({ theme, flip }: { theme: ResearchTheme; flip: boolean }) {
   const [first, second, third] = sectionEyes[theme]
   const [near, far] = flip ? ['self-start', 'self-end'] : ['self-end', 'self-start']
   return (
-    <div aria-hidden="true" className="absolute top-1/2 right-0 hidden w-[150px] -translate-y-1/2 flex-col lg:flex xl:w-[270px]">
+    <div aria-hidden="true" className={`absolute top-1/2 hidden w-[150px] -translate-y-1/2 flex-col lg:flex xl:w-[270px] ${flip ? 'left-0' : 'right-0'}`}>
       <Eye variant={theme} motif={first} blinkAt="0.5s" className={`w-[58%] rotate-6 ${near}`} />
       <Eye variant={theme} motif={second} blinkAt="2.2s" className={`w-[72%] -rotate-6 ${far}`} />
       <Eye variant={theme} motif={third} blinkAt="4.6s" className={`w-[46%] rotate-3 ${near}`} />
@@ -350,25 +378,24 @@ function Research({ activeSection }: { activeSection?: string }) {
                 target?.scrollIntoView()
               }
             }}
-            className={`group flex min-h-[215px] w-full flex-col items-start justify-between gap-3 self-stretch rounded-xl p-5 transition-colors lg:aspect-[6/5] lg:min-h-auto lg:p-6 ${researchStyles[area.color].tile}`}
+            className="group flex w-full flex-col rounded-xl"
           >
-            <ResearchEye theme={area.color} />
-            <div className="w-full">
-              <div className="flex items-start justify-between gap-2">
-                <p className="font-display text-[1.45rem] leading-[1.15] font-medium tracking-tight lg:text-[1.65rem]">{area.title}</p>
-                <span aria-hidden="true" className="shrink-0 text-lg leading-none transition-transform motion-safe:group-hover:translate-y-0.5">↓</span>
+            <div className={`pointed-card flex w-full flex-1 flex-col items-start justify-between gap-3 rounded-t-xl px-5 pt-5 pb-14 transition-[background-color,--dip] duration-300 motion-safe:group-hover:animate-point-dip motion-safe:group-hover:[--dip:9px] motion-safe:group-focus-visible:animate-point-dip motion-safe:group-focus-visible:[--dip:9px] ${researchStyles[area.color].tile}`}>
+              <ResearchEye theme={area.color} />
+              <div className="w-full">
+                <p className="font-display text-[1.45rem] leading-[1.15] font-medium tracking-tight">{area.title}</p>
+                <p className="mt-2 text-sm leading-relaxed">{area.summary}</p>
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed">{area.summary}</p>
             </div>
           </a>
         ))}
       </nav>
       <div className="space-y-10 pb-14 sm:space-y-12">
         {areas.map((area, index) => (
-          <section key={area.id} id={area.id} tabIndex={-1} aria-labelledby={`${area.id}-title`} className="relative scroll-mt-6">
+          <section key={area.id} id={area.id} tabIndex={-1} aria-labelledby={`${area.id}-title`} className={`relative scroll-mt-6 ${index % 2 === 1 ? 'lg:pl-[178px] xl:pl-[320px]' : ''}`}>
             <SectionEyes theme={area.color} flip={index % 2 === 1} />
             <h2 id={`${area.id}-title`} className="font-display text-3xl leading-tight tracking-[-.04em] sm:text-[2.4rem]">{area.title}</h2>
-            <div aria-hidden="true" className={`mt-3.5 h-px w-12 ${researchStyles[area.color].line}`} />
+            <div aria-hidden="true" className={`mt-3.5 h-[3px] w-16 rounded-full ${researchStyles[area.color].line}`} />
             <div className="mt-3 max-w-[750px] space-y-3 text-base leading-relaxed text-muted">{paragraphs(area.body).map((text, index) => <p key={index}><RichText text={text} /></p>)}</div>
             <div className="relative mt-3 flex flex-wrap items-center gap-x-5">
               <p id={`${area.id}-examples`} className={`rounded-full px-2.5 py-1 text-xs font-bold ${researchStyles[area.color].pill}`}>Some examples</p>
